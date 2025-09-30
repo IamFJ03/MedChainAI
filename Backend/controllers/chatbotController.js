@@ -4,8 +4,8 @@ require("dotenv").config();
 const HUGGINGFACE_API_KEY = process.env.HUGGINGFACE_API_KEY;
 const MODEL_NAME = "maheshhuggingface/Medical-Data-Question-Answers-finetuned-gpt2";
 const MAX_RETRIES = 3;
-const RETRY_DELAY = 2000;
-const TIMEOUT = 30000;
+const RETRY_DELAY = 5000;
+const TIMEOUT = 60000;
 
 const SYSTEM_PROMPT = "You are a helpful medical assistant. Provide clear, accurate, and concise responses to medical questions.";
 

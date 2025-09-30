@@ -56,9 +56,9 @@ const transporter = nodemailer.createTransport({
 const sendEmail = async (to, subject, text) => {
     try {
         await transporter.sendMail({ from: process.env.EMAIL_USER, to, subject, text });
-        console.log(`✅ Email sent to ${to}`);
+        console.log(`Email sent to ${to}`);
     } catch (error) {
-        console.error("❌ Email error:", error);
+        console.error("Email error:", error);
     }
 };
 
@@ -75,13 +75,12 @@ app.post("/send-email", async (req, res) => {
 });
 
 app.post('/api/token', async (req, res) => {
-    console.log("🔍 Received token request:", req.body);
+    console.log("Received token request:", req.body);
 
     const { appointmentId, userType, userName } = req.body;
 
-    // ✅ Validate required parameters
     if (!appointmentId || !userType || !userName) {
-        console.error("❌ Missing parameters:", { appointmentId, userType, userName });
+        console.error("Missing parameters:", { appointmentId, userType, userName });
         return res.status(400).json({
             error: 'Missing required parameters',
             required: ['appointmentId', 'userType', 'userName']
@@ -89,15 +88,12 @@ app.post('/api/token', async (req, res) => {
     }
 
     try {
-        // ✅ Dynamically generate roomName based on appointmentId
+       
         const roomName = `appointment_${appointmentId}`;
-
-        // ✅ Generate identity correctly
         const identity = userType === 'doctor' ? `Dr_${userName}` : userName;
 
         console.log("🔐 Generating token for:", { roomName, identity });
 
-        // ✅ Create a new AccessToken instance
         const token = new AccessToken(
             twilioAccountSid,
             twilioApiKey,
@@ -105,13 +101,10 @@ app.post('/api/token', async (req, res) => {
             { identity }
         );
 
-        // ✅ Add Video grant to the token
         token.addGrant(new VideoGrant({ room: roomName }));
 
-        // ✅ Token TTL (1 hour)
         token.ttl = 3600;
 
-        // ✅ Generate JWT Token
         const jwtToken = token.toJwt();
 
         console.log("✅ Token generated successfully:", jwtToken);
@@ -123,7 +116,7 @@ app.post('/api/token', async (req, res) => {
             identity
         });
     } catch (error) {
-        console.error("❌ Error generating token:", error.message);
+        console.error("Error generating token:", error.message);
         res.status(500).json({
             success: false,
             error: "Failed to generate token",
